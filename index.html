@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harbir Singh Sandhu — Python Developer & Data Scientist</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #111625;
+    --bg3: #1a2035;
+    --accent: #00d4aa;
+    --accent2: #4f8eff;
+    --accent3: #ff6b6b;
+    --text: #e8eaf0;
+    --text2: #8a90a8;
+    --text3: #5a6080;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(0,212,170,0.2);
+    --card: rgba(255,255,255,0.03);
+    --glow: 0 0 40px rgba(0,212,170,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* Grid background */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(79,142,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,142,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,14,26,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 4rem;
+    z-index: 1;
+  }
+
+  .hero-orb {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,212,170,0.06) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-orb2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(79,142,255,0.05) 0%, transparent 70%);
+    top: 20%; right: 10%;
+    pointer-events: none;
+  }
+
+  .hero-content { max-width: 800px; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,212,170,0.08);
+    border: 1px solid rgba(0,212,170,0.2);
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 400;
+    line-height: 1.08;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text2);
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #0a0e1a;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-primary:hover {
+    background: #00f0c0;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,212,170,0.3);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border2);
+    color: var(--accent);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s;
+    background: rgba(0,212,170,0.04);
+  }
+
+  .btn-outline:hover {
+    background: rgba(0,212,170,0.1);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat { }
+  .stat-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    color: var(--text2);
+    max-width: 560px;
+    margin-bottom: 3.5rem;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .skill-card:hover {
+    border-color: var(--border2);
+    background: rgba(0,212,170,0.03);
+    transform: translateY(-4px);
+    box-shadow: var(--glow);
+  }
+
+  .skill-card:hover::before { opacity: 1; }
+
+  .skill-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 0.75rem;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+  }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: all 0.3s;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.5rem;
+  }
+
+  .exp-card:hover {
+    border-color: var(--border2);
+    box-shadow: var(--glow);
+  }
+
+  .exp-role {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  .exp-company {
+    font-size: 0.9rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .exp-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .exp-points li {
+    font-size: 0.88rem;
+    color: var(--text2);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .exp-points li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+    top: 2px;
+  }
+
+  .exp-meta {
+    text-align: right;
+  }
+
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text3);
+    white-space: nowrap;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-4px);
+    box-shadow: var(--glow);
+  }
+
+  .project-card:hover::after { opacity: 1; }
+
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .project-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .project-card p {
+    font-size: 0.875rem;
+    color: var(--text2);
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    transition: all 0.3s;
+  }
+
+  .edu-card:hover { border-color: var(--border2); }
+
+  .edu-degree {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  .edu-school {
+    font-size: 0.88rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text3);
+    margin-bottom: 1rem;
+  }
+
+  .edu-courses {
+    font-size: 0.82rem;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  /* CERTS */
+  .cert-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .cert-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0,212,170,0.05);
+    border: 1px solid rgba(0,212,170,0.15);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+
+  .cert-item:hover {
+    background: rgba(0,212,170,0.1);
+    border-color: var(--accent);
+  }
+
+  .cert-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem 1.25rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.2s;
+    font-size: 0.9rem;
+  }
+
+  .contact-link:hover {
+    border-color: var(--border2);
+    color: var(--accent);
+    background: rgba(0,212,170,0.04);
+    transform: translateX(4px);
+  }
+
+  .contact-link-icon {
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.82rem;
+    color: var(--text3);
+    border-top: 1px solid var(--border);
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 0 auto;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-tag { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero-sub { animation-delay: 0.3s; }
+  .hero-ctas { animation-delay: 0.4s; }
+  .hero-stats { animation-delay: 0.5s; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero-stats { gap: 1.5rem; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .exp-card { grid-template-columns: 1fr; }
+    .exp-meta { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">harbir.dev</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1>Harbir Singh Sandhu</h1>
+    <p class="hero-sub">Python Developer · Data Analyst · Data Scientist. Building scalable data pipelines, automation systems, and ML solutions that turn raw data into measurable business impact.</p>
+    <div class="hero-ctas">
+      <a href="mailto:harbirsandhu777@gmail.com" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        Get in Touch
+      </a>
+      <a href="https://github.com" target="_blank" class="btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/harbir-singh-sandhu-5069541b6" target="_blank" class="btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Key Projects</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">AWS</div>
+        <div class="stat-label">Certified</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">30%</div>
+        <div class="stat-label">Release Time Saved</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">// 01 — technical skills</div>
+  <h2 class="section-title">What I Work With</h2>
+  <p class="section-desc">A versatile stack spanning data engineering, machine learning, cloud infrastructure, and backend development.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(0,212,170,0.1)">🐍</div>
+      <h3>Python Ecosystem</h3>
+      <p style="font-size:0.85rem;color:var(--text2);line-height:1.6;">Core language for all things data, automation, and backend logic.</p>
+      <div class="skill-tags">
+        <span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span>
+        <span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Boto3</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(79,142,255,0.1)">☁️</div>
+      <h3>AWS Cloud</h3>
+      <p style="font-size:0.85rem;color:var(--text2);line-height:1.6;">Deploying and managing scalable data workflows on AWS infrastructure.</p>
+      <div class="skill-tags">
+        <span class="tag">EC2</span><span class="tag">S3</span><span class="tag">Lambda</span>
+        <span class="tag">RDS</span><span class="tag">CloudWatch</span><span class="tag">IAM</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(255,107,107,0.1)">🤖</div>
+      <h3>Data Science & ML</h3>
+      <p style="font-size:0.85rem;color:var(--text2);line-height:1.6;">End-to-end ML pipelines from data cleaning to model deployment.</p>
+      <div class="skill-tags">
+        <span class="tag">Machine Learning</span><span class="tag">EDA</span><span class="tag">Feature Engineering</span>
+        <span class="tag">Statistical Analysis</span><span class="tag">Data Mining</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(0,212,170,0.1)">🗄️</div>
+      <h3>Databases</h3>
+      <p style="font-size:0.85rem;color:var(--text2);line-height:1.6;">Complex queries, optimization, and automated reporting pipelines.</p>
+      <div class="skill-tags">
+        <span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">SQLite</span><span class="tag">RDS</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(79,142,255,0.1)">⚙️</div>
+      <h3>Web Frameworks</h3>
+      <p style="font-size:0.85rem;color:var(--text2);line-height:1.6;">REST API design and backend service development.</p>
+      <div class="skill-tags">
+        <span class="tag">Django</span><span class="tag">Flask</span><span class="tag">FastAPI</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(255,107,107,0.1)">🔧</div>
+      <h3>DevOps & Tools</h3>
+      <p style="font-size:0.85rem;color:var(--text2);line-height:1.6;">CI/CD pipelines, containerization, and version-controlled workflows.</p>
+      <div class="skill-tags">
+        <span class="tag">Git</span><span class="tag">Docker</span><span class="tag">Jenkins</span>
+        <span class="tag">Linux</span><span class="tag">Bash</span><span class="tag">Agile</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">// 02 — experience</div>
+  <h2 class="section-title">Where I've Worked</h2>
+  <p class="section-desc">5+ years delivering automation, data pipelines, and cloud solutions across insurance tech, consulting, academia, and startups.</p>
+  <div class="exp-list">
+
+    <div class="exp-card">
+      <div>
+        <div class="exp-role">Cloud Platform Engineer (Python & Automation)</div>
+        <div class="exp-company">Intact Insurance</div>
+        <ul class="exp-points">
+          <li>Developed Python automation scripts using Boto3 to manage AWS EC2, S3, and RDS resources, eliminating repetitive manual operations</li>
+          <li>Built data-driven monitoring dashboards by querying CloudWatch metrics with Python (Pandas) to surface infrastructure trends for stakeholders</li>
+          <li>Automated CI/CD deployment workflows using Python scripts integrated with Jenkins and AWS CodePipeline, cutting release times by 30%</li>
+          <li>Wrote Python scripts for automated query tuning and cost-reporting on RDS databases, saving 20% on cloud infrastructure spend</li>
+        </ul>
+      </div>
+      <div class="exp-meta">
+        <span class="exp-date">Sep 2024 – May 2025</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div>
+        <div class="exp-role">Linux Automation Analyst (Python & Shell)</div>
+        <div class="exp-company">TechWiz Consulting</div>
+        <ul class="exp-points">
+          <li>Wrote Python and Bash automation scripts to handle routine system administration tasks, cutting manual errors by 20%</li>
+          <li>Developed Python-based monitoring utilities using CloudWatch and Nagios APIs to proactively detect and resolve system performance issues</li>
+          <li>Managed MySQL and PostgreSQL databases — performed query optimization, data validation, and automated reporting via Python scripts</li>
+        </ul>
+      </div>
+      <div class="exp-meta">
+        <span class="exp-date">Oct 2023 – Aug 2024</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div>
+        <div class="exp-role">Teaching Assistant – Machine Learning</div>
+        <div class="exp-company">Laurentian University</div>
+        <ul class="exp-points">
+          <li>Supported lab sessions focused on applying ML algorithms (regression, classification, clustering) using Python (Scikit-learn, NumPy, Pandas)</li>
+          <li>Assisted students with debugging Python code, understanding data preprocessing, and interpreting model outputs</li>
+        </ul>
+      </div>
+      <div class="exp-meta">
+        <span class="exp-date">Sep 2022 – Sep 2023</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div>
+        <div class="exp-role">Data Analyst</div>
+        <div class="exp-company">Code Tantra</div>
+        <ul class="exp-points">
+          <li>Analyzed large datasets using Python (Pandas, NumPy) to surface trends and actionable business insights for stakeholders</li>
+          <li>Developed automated data quality checks and validation scripts in Python, improving data reliability across pipelines</li>
+          <li>Created clear visualizations and reports (Matplotlib, Seaborn) to communicate findings to non-technical stakeholders</li>
+        </ul>
+      </div>
+      <div class="exp-meta">
+        <span class="exp-date">Mar 2022 – Aug 2022</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div>
+        <div class="exp-role">Python Developer (Junior)</div>
+        <div class="exp-company">Code Tantra</div>
+        <ul class="exp-points">
+          <li>Developed and maintained Python applications, contributing to API integrations and data processing module features</li>
+          <li>Collaborated on codebase improvements, bug fixes, and code reviews following Agile/Scrum practices</li>
+        </ul>
+      </div>
+      <div class="exp-meta">
+        <span class="exp-date">Jan 2021 – Jun 2021</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">// 03 — projects</div>
+  <h2 class="section-title">Things I've Built</h2>
+  <p class="section-desc">A selection of projects spanning data analysis, cloud automation, and backend systems.</p>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-num">01 / Python + Pandas + Matplotlib</div>
+      <h3>Sales Data Analysis & Dashboard</h3>
+      <p>Analyzed 1,000+ e-commerce orders to extract business insights. Built a 9-chart visual dashboard covering revenue trends, regional performance, and return rates.</p>
+      <div class="skill-tags">
+        <span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02 / Python + Boto3 + CloudWatch</div>
+      <h3>AWS Data Pipeline Automation</h3>
+      <p>Automated AWS EC2 lifecycle management, S3 data ingestion, and RDS backups using Python. Integrated CloudWatch Alarms for auto-remediation and centralized logging.</p>
+      <div class="skill-tags">
+        <span class="tag">Boto3</span><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">CloudWatch</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">03 / Python + MySQL</div>
+      <h3>Bank Management System</h3>
+      <p>Full-featured banking application with OOP design — user authentication, account management, transactions, and balance enquiry. MySQL for persistent storage with automated transaction logging.</p>
+      <div class="skill-tags">
+        <span class="tag">Python OOP</span><span class="tag">MySQL</span><span class="tag">Git</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">04 / Python HTTP Server + QR Code</div>
+      <h3>File Transfer Application</h3>
+      <p>Python HTTP server that serves desktop files over a local network and generates QR codes (pyqrcode) for easy mobile device access — zero configuration required.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">HTTP Server</span><span class="tag">pyqrcode</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">05 / AWS Architecture</div>
+      <h3>AWS Three-Tier Scalable Architecture</h3>
+      <p>Designed a production-grade three-tier AWS architecture: EC2 + ELB + CloudFront (presentation), Lambda + Auto Scaling (application), RDS + S3 (data). Secured with VPC, IAM roles, and Security Groups.</p>
+      <div class="skill-tags">
+        <span class="tag">EC2</span><span class="tag">Lambda</span><span class="tag">CloudFront</span><span class="tag">RDS</span><span class="tag">VPC</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">// 04 — education</div>
+  <h2 class="section-title">Academic Background</h2>
+  <p class="section-desc">Strong foundations in computational science, machine learning, and computer science engineering.</p>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">Master of Computational Science</div>
+      <div class="edu-school">Laurentian University, Ontario</div>
+      <div class="edu-year">2022 – 2023</div>
+      <div class="edu-courses">Machine Learning · Data Mining · Image Processing · Cyber Security · Business Statistics · Computational Methods</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">B.Tech — Computer Science & Engineering</div>
+      <div class="edu-school">Guru Nanak Dev University, Jalandhar</div>
+      <div class="edu-year">2017 – 2021</div>
+      <div class="edu-courses">Data Structures & Algorithms · Cloud Computing · AI · Operating Systems · Discrete Mathematics</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 3rem;">
+    <div class="section-label" style="margin-bottom: 1rem;">// certifications</div>
+    <div class="cert-list">
+      <div class="cert-item"><div class="cert-dot"></div>AWS Certified Cloud Practitioner</div>
+      <div class="cert-item"><div class="cert-dot"></div>Data Structures & Algorithms Using Python — Geeks for Geeks</div>
+      <div class="cert-item"><div class="cert-dot"></div>The Complete Web Development Bootcamp — Udemy</div>
+      <div class="cert-item"><div class="cert-dot"></div>Beginner Full Stack Web Development — Udemy</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section" style="max-width:100%; padding: 5rem 4rem;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="contact-inner">
+      <div>
+        <div class="section-label">// 05 — contact</div>
+        <h2 class="section-title">Let's Work Together</h2>
+        <p style="font-size:1rem; color: var(--text2); line-height:1.7; max-width: 400px;">I'm actively seeking Python, Data Analyst, and Data Scientist roles. If you're looking for someone who ships clean code and drives measurable impact, let's connect.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:harbirsandhu777@gmail.com" class="contact-link">
+          <div class="contact-link-icon" style="background:rgba(0,212,170,0.1)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+          </div>
+          harbirsandhu777@gmail.com
+        </a>
+        <a href="tel:+12493777180" class="contact-link">
+          <div class="contact-link-icon" style="background:rgba(79,142,255,0.1)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.82a16 16 0 0 0 6.29 6.29l.88-.88a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          249-377-7180
+        </a>
+        <a href="https://www.linkedin.com/in/harbir-singh-sandhu-5069541b6" target="_blank" class="contact-link">
+          <div class="contact-link-icon" style="background:rgba(0,212,170,0.1)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--accent)"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          LinkedIn Profile
+        </a>
+        <a href="https://github.com" target="_blank" class="contact-link">
+          <div class="contact-link-icon" style="background:rgba(79,142,255,0.1)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--accent2)"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          </div>
+          GitHub Profile
+        </a>
+        <div class="contact-link" style="cursor:default;">
+          <div class="contact-link-icon" style="background:rgba(255,107,107,0.1)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent3)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          Ontario, Canada
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Harbir Singh Sandhu &nbsp;·&nbsp; Python Developer &amp; Data Scientist &nbsp;·&nbsp; Ontario, Canada</p>
+  <p style="margin-top:0.4rem; font-size:0.75rem;">Built with HTML, CSS &amp; a lot of Python love</p>
+</footer>
+
+</body>
+</html>
